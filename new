@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 生日快乐 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .cake-container {
+            position: relative;
+            margin: 0 auto;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .cake {
+            width: 200px;
+            height: 250px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+
+        .layer-1 {
+            width: 180px;
+            height: 80px;
+            background: linear-gradient(to bottom, #ff69b4, #ff1493);
+            bottom: 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .layer-2 {
+            width: 140px;
+            height: 70px;
+            background: linear-gradient(to bottom, #ffd700, #ffa500);
+            bottom: 80px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .layer-3 {
+            width: 100px;
+            height: 60px;
+            background: linear-gradient(to bottom, #87ceeb, #4682b4);
+            bottom: 150px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .candles {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .candle {
+            width: 8px;
+            height: 40px;
+            background: linear-gradient(to bottom, #fff, #f0e68c);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, #ffff00 0%, #ff6600 70%, transparent 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.3s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1, 0.9); }
+        }
+
+        .decorations {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .message {
+            color: white;
+            font-size: 1.5em;
+            margin-top: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            animation: fadeIn 2s ease-out 1s both;
+        }
+
+        .balloons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 60px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .balloon:before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 50px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); }
+            50% { transform: translateY(-20vh) rotate(10deg); }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .audio-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            .message {
+                font-size: 1.2em;
+                padding: 0 20px;
+            }
+            .cake {
+                transform: scale(0.8);
+            }
+        }
+
+        .click-to-play {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .play-button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="click-to-play" id="clickToPlay">
+        <button class="play-button">🎵 点击开始播放 🎂</button>
+    </div>
+
+    <div class="balloons" id="balloons"></div>
+
+    <div class="container">
+        <h1>🎉 生日快乐 🎉</h1>
+        
+        <div class="cake-container">
+            <div class="cake">
+                <div class="candles">
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                </div>
+                <div class="layer layer-3">
+                    <div class="decorations">
+                        <div class="dot" style="top: 15px; left: 20px;"></div>
+                        <div class="dot" style="top: 15px; right: 20px;"></div>
+                        <div class="dot" style="top: 35px; left: 35px;"></div>
+                        <div class="dot" style="top: 35px; right: 35px;"></div>
+                    </div>
+                </div>
+                <div class="layer layer-2">
+                    <div class="decorations">
+                        <div class="dot" style="top: 20px; left: 25px;"></div>
+                        <div class="dot" style="top: 20px; right: 25px;"></div>
+                        <div class="dot" style="top: 45px; left: 45px;"></div>
+                        <div class="dot" style="top: 45px; right: 45px;"></div>
+                    </div>
+                </div>
+                <div class="layer layer-1">
+                    <div class="decorations">
+                        <div class="dot" style="top: 25px; left: 30px;"></div>
+                        <div class="dot" style="top: 25px; right: 30px;"></div>
+                        <div class="dot" style="top: 50px; left: 60px;"></div>
+                        <div class="dot" style="top: 50px; right: 60px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="message">愿你的每一天都充满欢乐与幸福！✨</p>
+    </div>
+
+    <button class="audio-control" id="audioControl">🔊</button>
+
+    <audio id="birthdayAudio" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const clickToPlayDiv = document.getElementById('clickToPlay');
+        const audio = document.getElementById('birthdayAudio');
+        const audioControl = document.getElementById('audioControl');
+        const balloonsContainer = document.getElementById('balloons');
+
+        // 由于实际的生日快乐歌曲受版权保护，这里使用Web Audio API生成简单旋律
+        let audioContext;
+        let isPlaying = false;
+
+        function createBalloons() {
+            const colors = ['#ff69b4', '#ffd700', '#87ceeb', '#98fb98', '#dda0dd'];
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animationDelay = Math.random() * 5 + 's';
+                balloon.style.animationDuration = (5 + Math.random() * 3) + 's';
+                balloonsContainer.appendChild(balloon);
+            }
+        }
+
+        async function playBirthdaySong() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            const notes = [
+                { freq: 262, duration: 0.5 }, // C
+                { freq: 262, duration: 0.5 }, // C
+                { freq: 294, duration: 1 },   // D
+                { freq: 262, duration: 1 },   // C
+                { freq: 349, duration: 1 },   // F
+                { freq: 330, duration: 2 },   // E
+                { freq: 262, duration: 0.5 }, // C
+                { freq: 262, duration: 0.5 }, // C
+                { freq: 294, duration: 1 },   // D
+                { freq: 262, duration: 1 },   // C
+                { freq: 392, duration: 1 },   // G
+                { freq: 349, duration: 2 },   // F
+            ];
+
+            let currentTime = audioContext.currentTime;
+
+            for (const note of notes) {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = note.freq;
+                oscillator.type = 'sine';
+
+                gainNode.gain.setValueAtTime(0.3, currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, currentTime + note.duration);
+
+                oscillator.start(currentTime);
+                oscillator.stop(currentTime + note.duration);
+
+                currentTime += note.duration;
+            }
+
+            // 循环播放
+            setTimeout(() => {
+                if (isPlaying) {
+                    playBirthdaySong();
+                }
+            }, currentTime * 1000 - audioContext.currentTime * 1000);
+        }
+
+        clickToPlayDiv.addEventListener('click', async function() {
+            clickToPlayDiv.classList.add('hidden');
+            isPlaying = true;
+            await playBirthdaySong();
+            createBalloons();
+        });
+
+        audioControl.addEventListener('click', function() {
+            if (isPlaying) {
+                isPlaying = false;
+                audioControl.textContent = '🔇';
+            } else {
+                isPlaying = true;
+                playBirthdaySong();
+                audioControl.textContent = '🔊';
+            }
+        });
+
+        createBalloons();
+    </script>
+</body>
+</html>
